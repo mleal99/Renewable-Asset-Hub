@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data: ignore bulky data, keep small deterministic fixtures
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*_fixture.csv
+!data/raw/*_fixture.json
+data/exports/*
+!data/exports/.gitkeep
+
+# dbt
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+
+# Databricks / IDE / OS
+.databricks/
+.vscode/
+.idea/
+.DS_Store
+
+# Power BI local cache
+*.pbix.tmp
