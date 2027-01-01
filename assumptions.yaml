@@ -1,0 +1,65 @@
+# Single source of truth for technical and financial assumptions.
+# NOTE: values are indicative, within public IEA / IRENA ranges.
+# Exact sources (report + year) will be pinned per value in an ADR (Phase 6).
+meta:
+  version: "0.1.0"
+  currency: EUR
+  timezone: Europe/Lisbon
+  sources:
+    - "IEA - Global Hydrogen Review"
+    - "IRENA - Renewable Power Generation Costs"
+
+portfolio:
+  solar_pv:
+    capacity_mw: 50.0
+    capacity_factor_p50: 0.21
+    p90_to_p50_ratio: 0.93          # P90 yield as a fraction of P50
+    degradation_per_year: 0.005
+    opex_eur_per_kw_year: 12.0
+  wind:
+    capacity_mw: 40.0
+    capacity_factor_p50: 0.32
+    p90_to_p50_ratio: 0.88
+    opex_eur_per_kw_year: 35.0
+  bess:
+    power_mw: 20.0
+    energy_mwh: 40.0
+    round_trip_efficiency: 0.87
+    min_soc_pct: 0.10
+    max_soc_pct: 0.95
+    cycling_cost_eur_per_mwh: 4.0   # degradation cost per MWh discharged
+
+electrolyser:
+  technology: PEM
+  capacity_mw: 10.0
+  specific_energy_kwh_per_kg: 55.0  # system level, incl. balance of plant
+  water_l_per_kg_h2: 15.0           # ~9 L/kg stoichiometric plus process losses
+  min_load_pct: 0.10
+  degradation_per_year: 0.01
+  capex_eur_per_kw: 1500.0
+  opex_pct_of_capex: 0.03
+  h2_lhv_kwh_per_kg: 33.33
+  h2_selling_price_eur_per_kg: 4.5  # drives the implied H2 value V_H2
+  water_cost_eur_per_m3: 2.0
+
+finance:
+  wacc: 0.07
+  project_life_years: 25
+  debt_ratio: 0.70
+  interest_rate: 0.045
+  debt_tenor_years: 15
+  min_dscr_covenant: 1.20
+
+operations:
+  availability_target: 0.98
+  preventive_maintenance_hours_per_year:
+    solar_pv: 40
+    wind: 120
+    bess: 24
+    electrolyser: 80
+
+data_quality:
+  max_gap_hours: 3
+  zscore_outlier_threshold: 4.0
+  price_floor_eur_mwh: -500.0       # sanity bounds for price validation (Phase 1)
+  price_cap_eur_mwh: 4000.0
